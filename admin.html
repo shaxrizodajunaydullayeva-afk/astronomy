@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Koinot sayti uchun o‘quv maqsadidagi yangiliklar boshqaruvi.">
+    <title>Admin panel — Koinot</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a class="navbar__brand" href="index.html">KOINOT</a>
+      <a class="admin-back-link" href="index.html">← Asosiy saytga qaytish</a>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-intro" aria-labelledby="admin-title">
+        <p class="hero__eyebrow">Kontent boshqaruvi</p>
+        <h1 id="admin-title">Yangiliklar admin paneli</h1>
+        <p>Bu o‘quv loyihasi bo‘lib, maqolalar ushbu brauzerning LocalStorage xotirasida saqlanadi.</p>
+        <p class="admin-warning"><strong>Eslatma:</strong> LocalStorage xavfsiz autentifikatsiya yoki server bazasi emas. Bu panelga parol kiritmang va maxfiy ma’lumot saqlamang.</p>
+      </section>
+
+      <section class="admin-stats" aria-label="Maqolalar soni">
+        <article class="admin-stat"><span>Jami yangiliklar</span><strong id="admin-total">0</strong></article>
+        <article class="admin-stat"><span>Sayyoralar</span><strong id="admin-planets">0</strong></article>
+        <article class="admin-stat"><span>Kosmik tadqiqotlar</span><strong id="admin-research">0</strong></article>
+        <article class="admin-stat"><span>Yulduzlar</span><strong id="admin-stars">0</strong></article>
+      </section>
+
+      <section class="admin-workspace" aria-label="Yangiliklarni boshqarish">
+        <form class="admin-form" id="admin-form">
+          <h2 id="form-heading">Yangi yangilik qo‘shish</h2>
+          <label for="article-title-input">Sarlavha</label>
+          <input id="article-title-input" name="title" type="text" maxlength="120" required>
+
+          <label for="article-category-input">Kategoriya</label>
+          <select id="article-category-input" name="category" required>
+            <option value="sayyoralar">Sayyoralar</option>
+            <option value="kosmik-tadqiqotlar">Kosmik tadqiqotlar</option>
+            <option value="yulduzlar">Yulduzlar</option>
+          </select>
+
+          <label for="article-date-input">Sana</label>
+          <input id="article-date-input" name="date" type="date" required>
+
+          <label for="article-image-input">Rasm manzili <span>(ixtiyoriy, http/https)</span></label>
+          <input id="article-image-input" name="image" type="url" maxlength="500" placeholder="https://...">
+
+          <label for="article-summary-input">Qisqa mazmun</label>
+          <textarea id="article-summary-input" name="summary" rows="3" maxlength="240" required></textarea>
+
+          <label for="article-body-input">Maqola matni</label>
+          <textarea id="article-body-input" name="body" rows="6" maxlength="5000" required></textarea>
+
+          <p class="admin-form__error" id="admin-error" role="alert" hidden></p>
+          <div class="admin-form__actions">
+            <button class="hero__button" id="admin-submit" type="submit">Yangilikni saqlash</button>
+            <button class="admin-cancel" id="admin-cancel" type="button" hidden>Bekor qilish</button>
+          </div>
+        </form>
+
+        <section class="admin-list-section" aria-labelledby="list-heading">
+          <div class="admin-list-heading">
+            <div>
+              <p class="hero__eyebrow">Kontent</p>
+              <h2 id="list-heading">Yangiliklar ro‘yxati</h2>
+            </div>
+            <a href="index.html#yangiliklar">Saytda ko‘rish ↗</a>
+          </div>
+          <p class="admin-empty" id="admin-empty" hidden>Hali yangilik qo‘shilmagan. Birinchi maqolani yuqoridagi shakl orqali yarating.</p>
+          <ul class="admin-article-list" id="admin-article-list"></ul>
+        </section>
+      </section>
+
+      <p class="admin-notice" id="admin-notice" role="status" hidden></p>
+    </main>
+  </body>
+</html>
